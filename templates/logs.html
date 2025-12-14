@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Main Content Area -->
+<div id="logs-main-content"
+    class="flex-1 flex flex-col overflow-y-auto bg-background-light dark:bg-background-dark transition-all duration-300 ease-in-out">
+    <div class="px-6 py-6 max-w-[1600px] w-full mx-auto flex flex-col gap-6">
+        <!-- Breadcrumbs & Heading -->
+        <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                <a class="hover:text-primary hover:underline" href="#">Home</a>
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                <a class="hover:text-primary hover:underline" href="#">Monitoring</a>
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                <span class="font-semibold text-slate-900 dark:text-slate-100">Execution Logs</span>
+            </div>
+            <div class="flex flex-wrap justify-between items-end gap-4 mt-2">
+                <div>
+                    <h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Execution Logs</h1>
+                    <p class="text-slate-500 dark:text-slate-400 mt-1">Monitoring execution for Environment: <span
+                            class="font-mono text-xs bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 py-0.5 rounded ml-1">PRODUCTION</span>
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <div
+                        class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 shadow-sm">
+                        <span class="flex h-2 w-2 relative">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Live Stream</span>
+                        <label class="relative inline-flex items-center cursor-pointer ml-1">
+                            <input checked="" class="sr-only peer" type="checkbox" value="" />
+                            <div
+                                class="w-9 h-5 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary">
+                            </div>
+                        </label>
+                    </div>
+                    <button
+                        class="flex items-center justify-center gap-2 rounded-lg bg-primary text-white px-4 py-2 text-sm font-bold shadow-md hover:bg-blue-700 transition-all">
+                        <span class="material-symbols-outlined text-[20px]">download</span>
+                        <span>Export Logs</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Filter Bar & Search -->
+        <div
+            class="bg-white dark:bg-[#1a202c] p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
+            <div class="flex flex-1 flex-col sm:flex-row gap-3 w-full lg:w-auto overflow-x-auto pb-2 sm:pb-0">
+                <!-- Search -->
+                <div class="relative min-w-[280px]">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-slate-400">search</span>
+                    </div>
+                    <input
+                        class="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg leading-5 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm"
+                        placeholder="Search Log ID, keyword..." type="text" value="" />
+                </div>
+                <div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1 hidden sm:block"></div>
+                <!-- Filter Chips -->
+                <div class="flex gap-2 items-center">
+                    <button
+                        class="group flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                        <span class="material-symbols-outlined text-slate-500 text-[18px]">calendar_today</span>
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Last 24h</span>
+                        <span class="material-symbols-outlined text-slate-400 text-[18px]">arrow_drop_down</span>
+                    </button>
+                    <button
+                        class="group flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Status: All</span>
+                        <span class="material-symbols-outlined text-slate-400 text-[18px]">arrow_drop_down</span>
+                    </button>
+                    <button
+                        class="group flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                        <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Session: Web</span>
+                        <span class="material-symbols-outlined text-slate-400 text-[18px]">arrow_drop_down</span>
+                    </button>
+                </div>
+            </div>
+            <button class="text-sm text-slate-500 hover:text-primary font-medium flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]">filter_list_off</span>
+                Clear Filters
+            </button>
+        </div>
+        <!-- Data Grid -->
+        <div
+            class="flex-1 bg-white dark:bg-[#1a202c] border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div class="overflow-x-auto flex-1 custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
+                            <th class="px-6 py-4 w-12 text-center">
+                                <input class="rounded border-slate-300 text-primary focus:ring-primary/20 h-4 w-4"
+                                    type="checkbox" />
+                            </th>
+                            <th
+                                class="px-6 py-4 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                                <div class="flex items-center gap-1">
+                                    Time
+                                    <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                                </div>
+                            </th>
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Type</th>
+                            <th class="px-6 py-4">Duration</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                        <!-- Content will be loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- Footer / Pagination -->
+            <div
+                class="border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 flex items-center justify-between">
+                <div class="text-sm text-slate-500 dark:text-slate-400" id="pagination-info">
+                    <!-- Pagination Info via JS -->
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="hidden sm:flex items-center gap-2 mr-4">
+                        <span class="text-sm text-slate-500">Rows per page:</span>
+                        <select id="limit-select" onchange="window.fetchLogs()"
+                            class="form-select text-sm border-slate-300 dark:border-slate-600 rounded-md bg-white dark:bg-slate-700 py-1 pl-2 pr-8 focus:ring-primary focus:border-primary">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <div
+                        class="flex items-center border border-slate-300 dark:border-slate-600 rounded-md bg-white dark:bg-slate-700 overflow-hidden shadow-sm">
+                        <button id="prev-page" onclick="window.changePage(-1)"
+                            class="p-2 border-r border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 text-slate-500 dark:text-slate-300 disabled:opacity-50">
+                            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                        </button>
+                        <button id="next-page" onclick="window.changePage(1)"
+                            class="p-2 hover:bg-slate-50 dark:hover:bg-slate-600 text-slate-500 dark:text-slate-300">
+                            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Details Drawer (Side Panel) - Simulating "Open" state for demo purpose -->
+<!-- Details Drawer (Side Panel) -->
+<aside
+    class="w-[450px] bg-white dark:bg-[#1a202c] border-l border-slate-200 dark:border-slate-700 flex flex-col shadow-xl z-20 shrink-0 fixed right-0 top-0 h-full hidden transform transition-transform duration-300 ease-in-out">
+
+    <!-- Header -->
+    <div
+        class="p-5 border-b border-slate-200 dark:border-slate-700 flex justify-between items-start bg-slate-50/50 dark:bg-slate-800/30">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="hidden"></span> <!-- Status Badge Placeholder -->
+                <span class="text-xs text-slate-500 font-mono"></span> <!-- Duration Placeholder -->
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Select a Log</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Click a row to view details</p>
+        </div>
+        <button id="close-drawer-btn" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6 custom-scrollbar">
+        <!-- Error Box (Hidden by default) -->
+        <div class="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/30 rounded-lg p-3 hidden">
+            <div class="flex gap-3">
+                <div class="mt-0.5 text-red-600 dark:text-red-400 shrink-0">
+                    <span class="material-symbols-outlined">warning</span>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-red-800 dark:text-red-200"></h4>
+                    <p class="text-xs text-red-600 dark:text-red-300 mt-1 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Payload -->
+        <div>
+            <div class="flex justify-between items-center mb-2">
+                <h4 class="text-xs font-bold uppercase text-slate-500 tracking-wide">Input Payload</h4>
+                <button class="text-[10px] text-primary hover:underline flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
+                </button>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-3 overflow-x-auto">
+                <pre class="text-xs font-mono text-green-400 leading-relaxed"></pre>
+            </div>
+        </div>
+
+        <!-- Trace/Steps -->
+        <div>
+            <h4 class="text-xs font-bold uppercase text-slate-500 tracking-wide mb-3">Execution Trace</h4>
+            <div class="relative pl-4 border-l-2 border-slate-200 dark:border-slate-700 space-y-4">
+                <!-- Steps will be injected here -->
+            </div>
+        </div>
+
+        <!-- Metadata -->
+        <div class="grid grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800 pt-4">
+            <div>
+                <p class="text-[10px] text-slate-400 uppercase">Server Node</p>
+                <p class="text-xs font-medium text-slate-700 dark:text-slate-300"></p>
+            </div>
+            <div>
+                <p class="text-[10px] text-slate-400 uppercase">Trace ID</p>
+                <p class="text-xs font-medium text-slate-700 dark:text-slate-300 font-mono"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/30 flex gap-2">
+        <button
+            class="flex-1 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors">
+            Replay Log
+        </button>
+        <button
+            class="flex-1 bg-primary text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700 transition-colors">
+            Debug Session
+        </button>
+    </div>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/logs.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-4 md:p-6 lg:p-8">
+    <div class="w-full flex flex-col gap-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-2">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white">System Overview</h2>
+                <p class="text-slate-500 dark:text-slate-400">Monitor execution performance and workflow health.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div
+                    class="flex h-9 items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-1">
+                    <button
+                        class="px-3 py-1 text-xs font-medium rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">1H</button>
+                    <button
+                        class="px-3 py-1 text-xs font-medium rounded bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">24H</button>
+                    <button
+                        class="px-3 py-1 text-xs font-medium rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">7D</button>
+                    <button
+                        class="px-3 py-1 text-xs font-medium rounded text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">30D</button>
+                </div>
+                <button
+                    class="flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white shadow-sm hover:bg-blue-600 transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    <span>New Rule</span>
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+                class="flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Executions</p>
+                    <span class="material-symbols-outlined text-slate-400 text-xl">bar_chart</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white">{{ stats.total }}</p>
+                    <span
+                        class="flex items-center text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded">
+                        <span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                        +0%
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">vs. previous period</p>
+            </div>
+            <div
+                class="flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Success Rate</p>
+                    <span class="material-symbols-outlined text-slate-400 text-xl">check_circle</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white">{{ stats.success_rate }}%</p>
+                    <span
+                        class="flex items-center text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded">
+                        <span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+                        +0%
+                    </span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full mt-2 overflow-hidden">
+                    <div class="bg-emerald-500 h-1.5 rounded-full" style="width: {{ stats.success_rate }}%"></div>
+                </div>
+            </div>
+            <div
+                class="flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Avg Latency</p>
+                    <span class="material-symbols-outlined text-slate-400 text-xl">timer</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white">{{ stats.avg_latency }}ms</p>
+                    <span
+                        class="flex items-center text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded">
+                        <span class="material-symbols-outlined text-[14px] mr-0.5">arrow_downward</span>
+                        0ms
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">p99: -</p>
+            </div>
+            <div
+                class="flex flex-col gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Workflows</p>
+                    <span class="material-symbols-outlined text-slate-400 text-xl">account_tree</span>
+                </div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <p class="text-2xl font-bold text-slate-900 dark:text-white">342</p>
+                    <span
+                        class="flex items-center text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-1.5 py-0.5 rounded">
+                        0%
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">4 pending approval</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+            <div class="xl:col-span-3 flex flex-col gap-6">
+                <!-- Execution Trends -->
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Execution Trends</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Request volume over the last 24 hours
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="flex h-3 w-3 rounded-full bg-primary"></span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Requests</span>
+                        </div>
+                    </div>
+                    <div
+                        class="relative w-full h-[240px] flex items-end justify-between gap-1 pt-4 border-b border-l border-slate-100 dark:border-slate-700 pl-2 pb-2">
+                        <div aria-label="Chart showing data points"
+                            class="w-full h-full absolute inset-0 flex items-end px-2">
+                            <svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 40">
+                                <line stroke="currentColor" stroke-opacity="0.05" vector-effect="non-scaling-stroke"
+                                    x1="0" x2="100" y1="10" y2="10"></line>
+                                <line stroke="currentColor" stroke-opacity="0.05" vector-effect="non-scaling-stroke"
+                                    x1="0" x2="100" y1="20" y2="20"></line>
+                                <line stroke="currentColor" stroke-opacity="0.05" vector-effect="non-scaling-stroke"
+                                    x1="0" x2="100" y1="30" y2="30"></line>
+                                <path d="M0,35 Q10,32 20,25 T40,28 T60,15 T80,20 T100,5" fill="none" stroke="#135bec"
+                                    stroke-width="2" vector-effect="non-scaling-stroke"></path>
+                                <path d="M0,35 Q10,32 20,25 T40,28 T60,15 T80,20 T100,5 V40 H0 Z" fill="url(#gradient)"
+                                    opacity="0.1" vector-effect="non-scaling-stroke"></path>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#135bec;stop-opacity:1"></stop>
+                                        <stop offset="100%" style="stop-color:#135bec;stop-opacity:0"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-xs text-slate-400 px-2">
+                        <span>00:00</span>
+                        <span>06:00</span>
+                        <span>12:00</span>
+                        <span>18:00</span>
+                        <span>Now</span>
+                    </div>
+                </div>
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm overflow-hidden">
+                    <div
+                        class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent Executions</h3>
+                        <button class="text-sm font-medium text-primary hover:text-blue-700">View All Logs</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-500 dark:text-slate-400">
+                            <thead
+                                class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold">
+                                <tr>
+                                    <th class="px-6 py-3" scope="col">Status</th>
+                                    <th class="px-6 py-3" scope="col">Rule Path</th>
+                                    <th class="px-6 py-3" scope="col">Latency</th>
+                                    <th class="px-6 py-3" scope="col">Time</th>
+                                    <th class="px-6 py-3 text-right" scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                {% for log in recent_logs %}
+                                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        {% if log.status == 'Success' %}
+                                        <span
+                                            class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                            Success
+                                        </span>
+                                        {% else %}
+                                        <span
+                                            class="inline-flex items-center gap-1.5 rounded-full bg-red-50 dark:bg-red-900/20 px-2.5 py-0.5 text-xs font-medium text-red-700 dark:text-red-400">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                                            {{ log.status }}
+                                        </span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex flex-col">
+                                            <span class="text-slate-900 dark:text-white font-medium">{{ log.rule_path
+                                                }}</span>
+                                            <span class="text-xs text-slate-400 flex items-center gap-1">
+                                                ID: {{ log.trace_id[:8] }}...
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">{{ log.latency_ms }}ms</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">{{ log.timestamp.strftime('%Y-%m-%d
+                                        %H:%M:%S') }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                                        <button class="text-slate-400 hover:text-primary transition-colors">
+                                            <span class="material-symbols-outlined text-[20px]">visibility</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% if not recent_logs %}
+                                <tr>
+                                    <td colspan="5" class="px-6 py-8 text-center text-slate-500">No execution logs
+                                        found.</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-6">
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Execution Health</h3>
+                    <div class="flex flex-col items-center justify-center gap-6">
+                        <div class="relative size-48">
+                            <svg class="size-full -rotate-90 transform" viewBox="0 0 36 36">
+                                <path class="text-slate-100 dark:text-slate-700"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-width="4"></path>
+                                <path class="text-primary"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="70, 100" stroke-width="4">
+                                </path>
+                                <path class="text-red-500"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="20, 100" stroke-dashoffset="-70"
+                                    stroke-width="4"></path>
+                                <path class="text-amber-500"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="10, 100" stroke-dashoffset="-90"
+                                    stroke-width="4"></path>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-3xl font-bold text-slate-900 dark:text-white">98%</span>
+                                <span class="text-xs font-medium text-slate-500 uppercase">Healthy</span>
+                            </div>
+                        </div>
+                        <div class="flex w-full justify-center gap-4 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-primary"></span>
+                                <span class="text-slate-600 dark:text-slate-400">Success</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-red-500"></span>
+                                <span class="text-slate-600 dark:text-slate-400">Failed</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                                <span class="text-slate-600 dark:text-slate-400">Warning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm flex-1">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Top Active Rules</h3>
+                    <div class="flex flex-col gap-4">
+                        <div class="group flex flex-col gap-1">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700 dark:text-slate-300">FraudCheck_v2</span>
+                                <span class="text-slate-500 dark:text-slate-400">450k</span>
+                            </div>
+                            <div
+                                class="relative h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                                <div class="absolute h-full rounded-full bg-primary" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="group flex flex-col gap-1">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Inventory_Update</span>
+                                <span class="text-slate-500 dark:text-slate-400">210k</span>
+                            </div>
+                            <div
+                                class="relative h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                                <div class="absolute h-full rounded-full bg-primary/80" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="group flex flex-col gap-1">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Email_Dispatch</span>
+                                <span class="text-slate-500 dark:text-slate-400">180k</span>
+                            </div>
+                            <div
+                                class="relative h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                                <div class="absolute h-full rounded-full bg-primary/60" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div class="group flex flex-col gap-1">
+                            <div class="flex justify-between text-sm">
+                                <span class="font-medium text-slate-700 dark:text-slate-300">Auth_Validation</span>
+                                <span class="text-slate-500 dark:text-slate-400">90k</span>
+                            </div>
+                            <div
+                                class="relative h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
+                                <div class="absolute h-full rounded-full bg-primary/40" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        <div class="mt-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                            <a class="flex items-center justify-center gap-2 text-sm font-medium text-slate-500 hover:text-primary transition-colors"
+                                href="#">
+                                View Leaderboard
+                                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer
+            class="mt-10 border-t border-slate-200 dark:border-slate-800 pt-6 pb-2 text-center text-sm text-slate-500">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>© 2024 TreeRules Engine v3.4.0</p>
+                <div class="flex items-center gap-4">
+                    <span class="flex items-center gap-2">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Engine Online
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <span>Last Sync: 2 mins ago</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

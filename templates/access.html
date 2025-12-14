@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+    <div class="mx-auto max-w-7xl flex flex-col gap-8">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Access Control</h2>
+                <p class="text-slate-500 dark:text-slate-400">Manage team members, roles, MFA, and system permissions.
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button
+                    class="flex h-9 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">file_download</span>
+                    <span>Export Log</span>
+                </button>
+                <button
+                    class="flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-white shadow-sm hover:bg-blue-600 transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">person_add</span>
+                    <span>Invite User</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+                class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-sm">
+                <div
+                    class="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-primary dark:bg-blue-900/20">
+                    <span class="material-symbols-outlined text-2xl">group</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Users</p>
+                    <p id="stat-total-users" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+            </div>
+            <div
+                class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-sm">
+                <div
+                    class="flex h-12 w-12 items-center justify-center rounded-full bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400">
+                    <span class="material-symbols-outlined text-2xl">admin_panel_settings</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Administrators</p>
+                    <p id="stat-admins" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+            </div>
+            <div
+                class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-sm">
+                <div
+                    class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400">
+                    <span class="material-symbols-outlined text-2xl">lock_person</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">MFA Enrolled</p>
+                    <p id="stat-mfa" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+            </div>
+            <div
+                class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-5 shadow-sm">
+                <div
+                    class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400">
+                    <span class="material-symbols-outlined text-2xl">mail</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pending Invites</p>
+                    <p id="stat-invites" class="text-2xl font-bold text-slate-900 dark:text-white">-</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- User Table -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm overflow-hidden flex flex-col">
+                    <div
+                        class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Users & MFA Status</h3>
+                        <div class="flex items-center gap-2">
+                            <button
+                                class="h-9 w-9 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                                <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-500 dark:text-slate-400">
+                            <thead
+                                class="bg-slate-50 dark:bg-slate-900/50 text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold">
+                                <tr>
+                                    <th class="px-6 py-3" scope="col">User</th>
+                                    <th class="px-6 py-3" scope="col">Role</th>
+                                    <th class="px-6 py-3" scope="col">MFA Status</th>
+                                    <th class="px-6 py-3" scope="col">Method</th>
+                                    <th class="px-6 py-3 text-right" scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Config & Audit -->
+            <div class="flex flex-col gap-6">
+                <!-- Global Config -->
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 shadow-sm overflow-hidden">
+                    <div
+                        class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Global MFA Configuration</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Configure allowed authentication
+                                methods and policies.</p>
+                        </div>
+                        <button id="save-config-btn" class="text-sm font-medium text-primary hover:text-blue-700">Save
+                            Changes</button>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Enforcement Policy
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <label
+                                        class="flex items-start gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <input
+                                            class="mt-1 h-4 w-4 border-slate-300 text-primary focus:ring-primary dark:bg-slate-900 dark:border-slate-600"
+                                            name="mfa_policy" value="Optional" type="radio" />
+                                        <div>
+                                            <span
+                                                class="block text-sm font-medium text-slate-900 dark:text-white">Optional</span>
+                                            <span class="block text-xs text-slate-500">Users choice.</span>
+                                        </div>
+                                    </label>
+                                    <label
+                                        class="flex items-start gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <input
+                                            class="mt-1 h-4 w-4 border-slate-300 text-primary focus:ring-primary dark:bg-slate-900 dark:border-slate-600"
+                                            name="mfa_policy" value="Role Based" type="radio" />
+                                        <div>
+                                            <span class="block text-sm font-medium text-slate-900 dark:text-white">Role
+                                                Based</span>
+                                            <span class="block text-xs text-slate-500">Admins & Editors.</span>
+                                        </div>
+                                    </label>
+                                    <label
+                                        class="flex items-start gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <input
+                                            class="mt-1 h-4 w-4 border-slate-300 text-primary focus:ring-primary dark:bg-slate-900 dark:border-slate-600"
+                                            name="mfa_policy" value="Strict" type="radio" />
+                                        <div>
+                                            <span
+                                                class="block text-sm font-medium text-slate-900 dark:text-white">Strict</span>
+                                            <span class="block text-xs text-slate-500">Mandatory for all.</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Allowed Methods
+                                </h4>
+                                <div class="space-y-3">
+                                    <div
+                                        class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-[18px]">smartphone</span>
+                                            <span
+                                                class="text-sm font-medium text-slate-900 dark:text-white">Authenticator
+                                                App</span>
+                                        </div>
+                                        <input type="checkbox" name="mfa_methods" value="app"
+                                            class="rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" />
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-[18px]">sms</span>
+                                            <span class="text-sm font-medium text-slate-900 dark:text-white">SMS
+                                                Authentication</span>
+                                        </div>
+                                        <input type="checkbox" name="mfa_methods" value="sms"
+                                            class="rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" />
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-[18px]">mail</span>
+                                            <span class="text-sm font-medium text-slate-900 dark:text-white">Email
+                                                Verification</span>
+                                        </div>
+                                        <input type="checkbox" name="mfa_methods" value="email"
+                                            class="rounded border-gray-300 text-primary focus:ring-primary dark:border-gray-600 dark:bg-gray-700" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Log -->
+                <div
+                    class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 p-6 shadow-sm flex-1">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Access Audit</h3>
+                    <div id="audit-log-container"
+                        class="relative pl-4 border-l border-slate-200 dark:border-slate-700 space-y-6">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="mt-10 border-t border-slate-200 dark:border-slate-800 pt-6 pb-2 text-center text-sm text-slate-500">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2024 TreeRules Engine v3.4.0</p>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Engine Online
+                </span>
+                <span class="text-slate-300 dark:text-slate-700">|</span>
+                <span>Last Sync: Just now</span>
+            </div>
+        </div>
+    </footer>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/access.js') }}"></script>
+{% endblock %}

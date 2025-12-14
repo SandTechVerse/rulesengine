@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="flex-1 w-full max-w-[1440px] mx-auto p-4 md:p-8 space-y-8 overflow-y-auto">
+    <!-- Page Heading & Stats Grid -->
+    <div class="flex flex-col gap-6">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+                <h1
+                    class="text-text-main dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                    API Access & Limits</h1>
+                <p class="text-text-secondary dark:text-gray-400 text-base font-normal">Manage API keys, roles, and rate
+                    limits for the Production Environment.</p>
+            </div>
+            <button id="generate-key-btn"
+                class="flex items-center justify-center gap-2 rounded-lg h-10 px-5 bg-primary hover:bg-blue-700 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors shadow-md">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span class="whitespace-nowrap">Generate New Key</span>
+            </button>
+        </div>
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div
+                class="flex flex-col gap-1 rounded-lg p-5 bg-white dark:bg-[#1a202c] border border-border-light dark:border-border-dark shadow-sm">
+                <div class="flex justify-between items-start">
+                    <p class="text-text-secondary dark:text-gray-400 text-sm font-medium">Active Keys</p>
+                    <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-xl">vpn_key</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-2">
+                    <p id="stat-active-keys" class="text-text-main dark:text-white text-3xl font-bold">-</p>
+                </div>
+            </div>
+            <div
+                class="flex flex-col gap-1 rounded-lg p-5 bg-white dark:bg-[#1a202c] border border-border-light dark:border-border-dark shadow-sm">
+                <div class="flex justify-between items-start">
+                    <p class="text-text-secondary dark:text-gray-400 text-sm font-medium">Total API Calls (24h)</p>
+                    <span class="material-symbols-outlined text-primary text-xl">bar_chart</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-2">
+                    <p id="stat-api-calls" class="text-text-main dark:text-white text-3xl font-bold">0</p>
+                </div>
+            </div>
+            <div
+                class="flex flex-col gap-1 rounded-lg p-5 bg-white dark:bg-[#1a202c] border border-border-light dark:border-border-dark shadow-sm">
+                <div class="flex justify-between items-start">
+                    <p class="text-text-secondary dark:text-gray-400 text-sm font-medium">Throttled Requests</p>
+                    <span class="material-symbols-outlined text-orange-500 text-xl">speed</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-2">
+                    <p id="stat-throttled" class="text-text-main dark:text-white text-3xl font-bold">0%</p>
+                </div>
+            </div>
+        </div>
+        <!-- Main Content Split: List & Config -->
+        <div class="flex flex-col xl:flex-row gap-6">
+            <!-- Left Column: API Key Table -->
+            <div class="flex-1 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-text-main dark:text-white text-lg font-bold">API Keys</h3>
+                    <div class="relative">
+                        <input
+                            class="h-9 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1a202c] pl-9 pr-4 text-sm text-text-main dark:text-white focus:ring-primary focus:border-primary"
+                            placeholder="Search keys..." type="text" />
+                        <span
+                            class="material-symbols-outlined absolute left-2.5 top-2 text-gray-400 text-[18px]">search</span>
+                    </div>
+                </div>
+                <div
+                    class="overflow-hidden rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1a202c] shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[700px]">
+                            <thead
+                                class="bg-gray-50 dark:bg-gray-800/50 border-b border-border-light dark:border-border-dark">
+                                <tr>
+                                    <th
+                                        class="px-6 py-3 text-left text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider">
+                                        Name / ID</th>
+                                    <th
+                                        class="px-6 py-3 text-left text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider">
+                                        Status</th>
+                                    <th
+                                        class="px-6 py-3 text-left text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider">
+                                        Role</th>
+                                    <th
+                                        class="px-6 py-3 text-left text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider">
+                                        Created</th>
+                                    <th
+                                        class="px-6 py-3 text-left text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider">
+                                        Last Used</th>
+                                    <th
+                                        class="px-6 py-3 text-right text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider">
+                                        Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="api-keys-table-body"
+                                class="divide-y divide-border-light dark:divide-border-dark">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Configuration Panel -->
+            <div id="config-panel" class="xl:w-[420px] shrink-0 flex flex-col gap-4 hidden">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-text-main dark:text-white text-lg font-bold">Key Configuration</h3>
+                    <span id="config-key-prefix"
+                        class="text-xs font-medium text-text-secondary dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">-</span>
+                </div>
+                <div
+                    class="flex flex-col rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1a202c] shadow-sm divide-y divide-border-light dark:divide-border-dark">
+                    <!-- General Settings -->
+                    <div class="p-5 flex flex-col gap-4">
+                        <input type="hidden" id="config-key-id">
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wide mb-2">Display
+                                Name</label>
+                            <input id="config-name"
+                                class="w-full rounded-md border-border-light dark:border-gray-600 bg-background-light dark:bg-gray-800 text-sm text-text-main dark:text-white focus:border-primary focus:ring-primary shadow-sm"
+                                type="text" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wide mb-2">API
+                                Secret</label>
+                            <div class="relative flex items-center">
+                                <input id="config-secret"
+                                    class="w-full rounded-md border-border-light dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-sm text-text-secondary dark:text-gray-400 pr-20 shadow-sm cursor-not-allowed"
+                                    readonly="" type="text" />
+                                <div class="absolute right-2 flex gap-1">
+                                    <button
+                                        class="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-text-secondary dark:text-gray-400"
+                                        title="Copy">
+                                        <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wide mb-2">JWT
+                                Tokens</label>
+                            <div class="flex flex-col gap-3">
+                                <!-- Access Token -->
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-xs text-text-secondary dark:text-gray-500">Access Token (15
+                                        min)</span>
+                                    <div class="relative flex items-center">
+                                        <input id="config-access-token"
+                                            class="w-full rounded-md border-border-light dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-xs text-text-secondary dark:text-gray-400 pr-10 shadow-sm cursor-not-allowed"
+                                            readonly="" type="text" placeholder="Generate tokens below" />
+                                        <div class="absolute right-2">
+                                            <button id="copy-access-token-btn"
+                                                class="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-text-secondary dark:text-gray-400 disabled:opacity-50"
+                                                title="Copy Access Token" disabled>
+                                                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Refresh Token -->
+                                <div class="flex flex-col gap-1">
+                                    <span class="text-xs text-text-secondary dark:text-gray-500">Refresh Token (7
+                                        days)</span>
+                                    <div class="relative flex items-center">
+                                        <input id="config-refresh-token"
+                                            class="w-full rounded-md border-border-light dark:border-gray-600 bg-gray-100 dark:bg-gray-800 text-xs text-text-secondary dark:text-gray-400 pr-10 shadow-sm cursor-not-allowed"
+                                            readonly="" type="text" placeholder="Generate tokens below" />
+                                        <div class="absolute right-2">
+                                            <button id="copy-refresh-token-btn"
+                                                class="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded text-text-secondary dark:text-gray-400 disabled:opacity-50"
+                                                title="Copy Refresh Token" disabled>
+                                                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="generate-jwt-btn"
+                                    class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">token</span>
+                                    Generate JWT Tokens
+                                </button>
+                                <p class="text-xs text-text-secondary dark:text-gray-500">
+                                    <span class="material-symbols-outlined text-[14px] align-middle">info</span>
+                                    Access token expires in 15 min. Use refresh token to get new access token.
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wide mb-2">Role
+                                Assignment</label>
+                            <select id="config-role"
+                                class="w-full rounded-md border-border-light dark:border-gray-600 bg-background-light dark:bg-gray-800 text-sm text-text-main dark:text-white focus:border-primary focus:ring-primary shadow-sm">
+                                <option>Admin</option>
+                                <option>Executor</option>
+                                <option>Read-Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Permissions -->
+                    <div class="p-5 flex flex-col gap-3">
+                        <label
+                            class="block text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wide mb-1">Granular
+                            Permissions</label>
+                        <label
+                            class="flex items-start gap-3 p-2 rounded hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer">
+                            <input type="checkbox" name="permissions" value="workflow:execute"
+                                class="mt-0.5 rounded border-gray-300 text-primary focus:ring-primary" />
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-sm font-medium text-text-main dark:text-white leading-none">workflow:execute</span>
+                                <span class="text-xs text-text-secondary dark:text-gray-500 mt-1">Allow triggering new
+                                    workflow runs</span>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-start gap-3 p-2 rounded hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer">
+                            <input type="checkbox" name="permissions" value="workflow:read"
+                                class="mt-0.5 rounded border-gray-300 text-primary focus:ring-primary" />
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-sm font-medium text-text-main dark:text-white leading-none">workflow:read</span>
+                                <span class="text-xs text-text-secondary dark:text-gray-500 mt-1">View workflow
+                                    definitions and logs</span>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-start gap-3 p-2 rounded hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer">
+                            <input type="checkbox" name="permissions" value="rules:write"
+                                class="mt-0.5 rounded border-gray-300 text-primary focus:ring-primary" />
+                            <div class="flex flex-col">
+                                <span
+                                    class="text-sm font-medium text-text-main dark:text-white leading-none">rules:write</span>
+                                <span class="text-xs text-text-secondary dark:text-gray-500 mt-1">Create or modify
+                                    decision trees</span>
+                            </div>
+                        </label>
+                    </div>
+                    <!-- Throttling -->
+                    <div class="p-5 flex flex-col gap-4">
+                        <div class="flex items-center justify-between mb-1">
+                            <label
+                                class="block text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wide">Rate
+                                Limits</label>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-text-secondary dark:text-gray-400">Requests per minute</span>
+                                    <span id="config-rate-display"
+                                        class="font-bold text-text-main dark:text-white">600</span>
+                                </div>
+                                <input id="config-rate-limit"
+                                    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-primary"
+                                    max="3000" min="10" type="range" />
+                            </div>
+                            <div>
+                                <label class="text-sm text-text-secondary dark:text-gray-400 block mb-1">Burst
+                                    Limit</label>
+                                <input id="config-burst-limit"
+                                    class="w-24 rounded-md border-border-light dark:border-gray-600 bg-background-light dark:bg-gray-800 text-sm text-text-main dark:text-white focus:border-primary focus:ring-primary py-1 px-2"
+                                    type="number" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Actions Footer -->
+                    <div class="p-5 bg-gray-50 dark:bg-gray-800/30 flex items-center justify-between rounded-b-lg">
+                        <button id="revoke-btn"
+                            class="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 text-sm font-medium flex items-center gap-1 transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">block</span>
+                            Revoke Key
+                        </button>
+                        <button id="save-btn"
+                            class="bg-primary hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">save</span>
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api_keys.js') }}"></script>
+{% endblock %}

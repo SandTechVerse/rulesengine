@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Left Sidebar: Rule Explorer -->
+<aside
+    class="w-80 flex-none flex flex-col border-r border-border-light dark:border-border-dark bg-background-light dark:bg-[#0d121c]">
+    <!-- Search -->
+    <div class="p-4 border-b border-border-light dark:border-border-dark">
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[20px]">search</span>
+            <input
+                class="w-full pl-10 pr-4 py-2 bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder:text-slate-400 dark:text-slate-200 shadow-sm"
+                placeholder="Search rules..." type="text" />
+        </div>
+    </div>
+    <!-- Tree Navigation -->
+    <div id="rules-tree-container" class="flex-1 overflow-y-auto p-2 space-y-0.5 custom-scrollbar">
+        <!-- Dynamic Content Loading... -->
+        <div class="flex items-center justify-center h-20 text-slate-400 text-sm">Loading rules...</div>
+    </div>
+    <!-- Bottom Stats -->
+    <div class="p-4 border-t border-border-light dark:border-border-dark bg-white dark:bg-surface-dark">
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>Rules Loaded: 142</span>
+            <span>Env: <span class="text-green-600 font-bold">Staging</span></span>
+        </div>
+    </div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col bg-surface-light dark:bg-surface-dark overflow-hidden relative">
+    <!-- Workspace Header -->
+    <div
+        class="flex-none px-6 py-4 border-b border-border-light dark:border-border-dark flex items-start justify-between bg-white dark:bg-surface-dark">
+        <div class="flex flex-col gap-1">
+            <div
+                class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">
+                <span>Checkout Flow</span>
+                <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+                <span>Validations</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Shipping_Address_Check</h2>
+                <span
+                    class="bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded text-xs font-mono border border-slate-200 dark:border-slate-600">v1.4.2</span>
+            </div>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-2xl mt-1">Validates shipping address against
+                active
+                postal codes and blacklist regions. Returns error if invalid.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden xl:flex items-center gap-2 text-xs text-slate-400 mr-2">
+                <span class="material-symbols-outlined text-[16px]">keyboard</span>
+                <span>Press <kbd
+                        class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300">Ctrl</kbd>
+                    + <kbd
+                        class="font-mono bg-slate-100 dark:bg-slate-800 px-1 rounded border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300">Enter</kbd>
+                    to run</span>
+            </div>
+            <button
+                class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[20px]">history</span>
+                History
+            </button>
+            <button onclick="runTest()"
+                class="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-blue-700 text-white rounded-lg font-bold text-sm shadow-md shadow-primary/20 transition-all active:scale-95">
+                <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+                Run Test
+            </button>
+        </div>
+    </div>
+    <!-- Split Pane Container -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        <!-- TOP PANE: Input Configuration -->
+        <div
+            class="flex-1 flex flex-col min-h-[300px] border-b-8 border-background-light dark:border-background-dark relative group/pane">
+            <div
+                class="flex-none px-6 py-2 bg-slate-50 dark:bg-[#131924] border-b border-border-light dark:border-border-dark flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <!-- Tabs -->
+                    <div class="flex items-center gap-4">
+                        <button onclick="switchTestTab('context')" id="tab-btn-context"
+                            class="text-sm font-semibold text-primary border-b-2 border-primary pb-px flex items-center gap-2 transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">data_object</span>
+                            Context Variables
+                        </button>
+                        <button onclick="switchTestTab('logic')" id="tab-btn-logic"
+                            class="text-sm font-medium text-slate-500 cursor-pointer hover:text-slate-700 dark:hover:text-slate-300 pb-px border-b-2 border-transparent hover:border-slate-300 transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">code</span>
+                            Rule Logic
+                        </button>
+                    </div>
+
+                    <div class="h-4 w-px bg-slate-300 dark:bg-slate-700"></div>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input
+                            class="form-checkbox rounded text-primary border-slate-300 dark:border-slate-600 bg-transparent focus:ring-0 focus:ring-offset-0 size-4"
+                            type="checkbox" />
+                        <span class="text-sm text-slate-600 dark:text-slate-400 select-none">Mock Database
+                            Lookups</span>
+                    </label>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500 transition-colors"
+                        title="Format JSON">
+                        <span class="material-symbols-outlined text-[18px]">format_align_left</span>
+                    </button>
+                    <button
+                        class="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500 transition-colors"
+                        title="Copy">
+                        <span class="material-symbols-outlined text-[18px]">content_copy</span>
+                    </button>
+                    <div class="text-xs font-mono text-slate-400 ml-2">JSON</div>
+                </div>
+            </div>
+            <!-- Code Editor Mock (Context) -->
+            <div id="test-tab-context"
+                class="flex-1 relative bg-white dark:bg-[#0d121c] font-mono text-sm overflow-auto custom-scrollbar p-6">
+                <div
+                    class="absolute left-0 top-0 bottom-0 w-12 bg-slate-50 dark:bg-[#131924] border-r border-border-light dark:border-border-dark flex flex-col items-end pr-2 pt-6 text-slate-300 dark:text-slate-600 select-none leading-6">
+                    <!-- Line numbers would be dynamic in a real editor -->
+                    <span>1</span>
+                </div>
+                <pre id="context-editor-content" class="pl-10 leading-6 text-slate-800 dark:text-slate-200">{}</pre>
+            </div>
+            <!-- Rule Logic View -->
+            <div id="test-tab-logic"
+                class="flex-1 relative bg-[#282c34] font-mono text-sm overflow-auto custom-scrollbar p-6 hidden">
+                <pre id="logic-viewer-content" class="text-slate-300 leading-6 whitespace-pre font-mono"></pre>
+            </div>
+        </div>
+        <!-- BOTTOM PANE: Execution Results -->
+        <div class="flex-1 flex flex-col min-h-[200px] bg-white dark:bg-surface-dark overflow-hidden">
+            <div
+                class="flex-none px-6 py-2 bg-slate-50 dark:bg-[#131924] border-b border-border-light dark:border-border-dark flex items-center justify-between">
+                <h3
+                    class="text-sm font-semibold text-slate-700 dark:text-slate-200 uppercase tracking-wide flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span>
+                    Execution Results
+                </h3>
+                <div id="execution-meta"
+                    class="flex items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400 opacity-0">
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">schedule</span>
+                        <span>Run ID: #exec_pending</span>
+                    </div>
+                </div>
+            </div>
+            <div id="execution-results-container" class="flex-1 overflow-y-auto custom-scrollbar p-6">
+                <div class="flex items-center justify-center h-full text-slate-400 text-sm">
+                    Select a rule and click "Run Test" to see results.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/test.js') }}"></script>
+{% endblock %}

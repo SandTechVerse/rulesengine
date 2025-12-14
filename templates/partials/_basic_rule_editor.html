@@ -1,0 +1,321 @@
+<div class="flex-1 overflow-y-auto p-8 bg-[#f8f9fc] dark:bg-background-dark">
+    <div class="max-w-4xl mx-auto space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+                class="bg-white dark:bg-[#151c2b] p-4 rounded-lg border border-[#e7ebf3] dark:border-slate-800 shadow-sm col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Rule
+                    Status</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input checked="" class="text-primary focus:ring-primary border-slate-300" name="status"
+                            type="radio" />
+                        <span class="text-sm font-medium text-[#0d121b] dark:text-white">Active</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="text-primary focus:ring-primary border-slate-300" name="status" type="radio" />
+                        <span class="text-sm font-medium text-slate-500">Draft</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input class="text-primary focus:ring-primary border-slate-300" name="status" type="radio" />
+                        <span class="text-sm font-medium text-slate-500">Disabled</span>
+                    </label>
+                </div>
+            </div>
+            <div
+                class="bg-white dark:bg-[#151c2b] p-4 rounded-lg border border-[#e7ebf3] dark:border-slate-800 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Priority</label>
+                <input id="input-priority"
+                    class="w-full text-sm border-slate-200 dark:border-slate-700 rounded-md focus:ring-primary focus:border-primary bg-slate-50 dark:bg-slate-900"
+                    type="number" value="10" />
+            </div>
+        </div>
+        <div
+            class="bg-white dark:bg-[#151c2b] rounded-lg border border-[#e7ebf3] dark:border-slate-800 shadow-sm overflow-hidden">
+            <div
+                class="px-6 py-4 border-b border-[#e7ebf3] dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
+                <h3 class="text-base font-bold text-[#0d121b] dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+                    Conditions
+                </h3>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-500 font-medium mr-1">Match:</span>
+                    <select
+                        class="text-xs border-slate-200 dark:border-slate-700 rounded py-1 pl-2 pr-6 bg-white dark:bg-slate-800 focus:ring-primary focus:border-primary">
+                        <option>ALL (AND)</option>
+                        <option>ANY (OR)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="conditions-container" class="p-6 space-y-3">
+                <!-- Dynamic Conditions -->
+            </div>
+        </div>
+        <div
+            class="bg-white dark:bg-[#151c2b] rounded-lg border border-[#e7ebf3] dark:border-slate-800 shadow-sm overflow-hidden">
+            <div
+                class="px-6 py-4 border-b border-[#e7ebf3] dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
+                <h3 class="text-base font-bold text-[#0d121b] dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+                    Actions
+                </h3>
+                <button onclick="addActionCard()" type="button"
+                    class="flex items-center gap-1 px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary/90 transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    Add Action
+                </button>
+            </div>
+            <div id="actions-container" class="p-6 grid grid-cols-1 gap-6">
+
+                <!-- Trigger Notification Parameters -->
+                <div id="params-trigger_notification"
+                    class="action-params-section hidden p-4 bg-[#f8f9fc] dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Notification
+                        Settings</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Recipient</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="text" placeholder="user@example.com" data-param="recipient" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Channel</label>
+                            <select
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                data-param="channel">
+                                <option value="email">Email</option>
+                                <option value="sms">SMS</option>
+                                <option value="push">Push</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Message</label>
+                            <textarea
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                rows="3" placeholder="Notification message..." data-param="message"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trigger Webhook Parameters -->
+                <div id="params-trigger_webhook"
+                    class="action-params-section hidden p-4 bg-[#f8f9fc] dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Webhook
+                        Configuration</h4>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Webhook
+                                URL</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="url" placeholder="https://api.example.com/webhook" data-param="url" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Method</label>
+                            <select
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                data-param="method">
+                                <option value="POST">POST</option>
+                                <option value="GET">GET</option>
+                                <option value="PUT">PUT</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Headers
+                                (JSON)</label>
+                            <textarea
+                                class="action-param w-full text-sm font-mono text-blue-700 dark:text-blue-300 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                rows="2" placeholder='{"Authorization": "Bearer token"}'
+                                data-param="headers"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Send Email Parameters -->
+                <div id="params-send_email"
+                    class="action-params-section hidden p-4 bg-[#f8f9fc] dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Email
+                        Settings</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">To</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="email" placeholder="recipient@example.com" data-param="to" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Subject</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="text" placeholder="Email subject" data-param="subject" />
+                        </div>
+                        <div class="col-span-2">
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Body</label>
+                            <textarea
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                rows="4" placeholder="Email body..." data-param="body"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log Event Parameters -->
+                <div id="params-log_event"
+                    class="action-params-section hidden p-4 bg-[#f8f9fc] dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Event Logging
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Event
+                                Name</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="text" placeholder="event_name" data-param="event_name" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Severity</label>
+                            <select
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                data-param="severity">
+                                <option value="info">Info</option>
+                                <option value="warning">Warning</option>
+                                <option value="error">Error</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Metadata
+                                (JSON)</label>
+                            <textarea
+                                class="action-param w-full text-sm font-mono text-blue-700 dark:text-blue-300 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                rows="3" placeholder='{"key": "value"}' data-param="metadata"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Record Parameters -->
+                <div id="params-update_record"
+                    class="action-params-section hidden p-4 bg-[#f8f9fc] dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Record Update
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Record
+                                ID</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="text" placeholder="record_id" data-param="record_id" />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Table/Collection</label>
+                            <input
+                                class="action-param w-full text-sm border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                type="text" placeholder="table_name" data-param="table" />
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">Update
+                                Data (JSON)</label>
+                            <textarea
+                                class="action-param w-full text-sm font-mono text-blue-700 dark:text-blue-300 bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary"
+                                rows="3" placeholder='{"field": "new_value"}' data-param="data"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Set Parameters (Generic Key-Value) -->
+                <div id="params-setparam"
+                    class="action-params-section hidden p-4 bg-[#f8f9fc] dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700">
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Custom
+                            Parameters</h4>
+                        <button onclick="addActionParam()" type="button"
+                            class="text-xs font-medium text-primary hover:underline flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">add</span> Add Param
+                        </button>
+                    </div>
+                    <div id="action-params-container" class="space-y-3">
+                        <!-- Dynamic Params -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center justify-between pt-4 pb-12">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-400">View JSON Source</span>
+                <button onclick="openJsonModal()"
+                    class="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded-full relative transition-colors focus:outline-none cursor-pointer">
+                    <span class="absolute left-1 top-1 size-3 bg-white rounded-full shadow transition-transform"></span>
+                </button>
+            </div>
+            <button onclick="openDeleteModal()"
+                class="text-red-500 text-sm font-medium hover:underline flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+                Delete Rule
+            </button>
+        </div>
+    </div>
+</div>
+<div
+    class="w-96 border-l border-[#e7ebf3] dark:border-slate-800 bg-white dark:bg-[#151c2b] flex flex-col shadow-xl z-10 hidden lg:flex">
+    <div
+        class="px-5 py-4 border-b border-[#e7ebf3] dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-900/50">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-indigo-500">science</span>
+            <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Simulation Results</h3>
+        </div>
+        <button class="text-slate-400 hover:text-slate-600"><span
+                class="material-symbols-outlined text-[20px]">close</span></button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <div
+            class="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-4 flex items-start gap-3">
+            <div
+                class="size-6 bg-emerald-100 dark:bg-emerald-900/50 rounded-full flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[16px]">check</span>
+            </div>
+            <div>
+                <p class="text-sm font-bold text-emerald-800 dark:text-emerald-300">PASS</p>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">Rule conditions met successfully.
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Matched Variables</h4>
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-600 dark:text-slate-400">cart.total</span>
+                    <span class="font-mono text-slate-900 dark:text-white">1,250.00</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-600 dark:text-slate-400">user.tier</span>
+                    <span class="font-mono text-slate-900 dark:text-white">"GOLD"</span>
+                </div>
+            </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Action Output</h4>
+            <div class="bg-slate-900 rounded-lg p-3 overflow-x-auto">
+                <pre class="text-xs font-mono text-blue-300">{
+"discount": 15,
+"applied_promotion": "SUMMER_SALE",
+"notify_user": true
+}</pre>
+            </div>
+        </div>
+    </div>
+    <div class="p-4 border-t border-[#e7ebf3] dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
+        <button
+            class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-semibold hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-200 dark:shadow-none">
+            <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+            Run Simulation
+        </button>
+    </div>
+</div>

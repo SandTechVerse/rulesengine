@@ -1,0 +1,123 @@
+<div class="flex-1 flex flex-col min-h-0 bg-[#f8f9fc] dark:bg-background-dark p-6 overflow-hidden">
+    <div class="flex items-center justify-between mb-4 shrink-0">
+        <div class="flex items-center gap-4">
+            <div
+                class="flex bg-white dark:bg-[#151c2b] rounded-lg p-1 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <button
+                    class="px-3 py-1 rounded bg-slate-100 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-white shadow-sm">Active</button>
+                <button
+                    class="px-3 py-1 rounded text-xs font-medium text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">Draft</button>
+                <button
+                    class="px-3 py-1 rounded text-xs font-medium text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">Disabled</button>
+            </div>
+            <div class="h-4 w-px bg-slate-300 dark:bg-slate-700"></div>
+            <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                <span class="material-symbols-outlined text-[18px]">javascript</span>
+                <span>Expression Engine v2.0</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button
+                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-[#151c2b] border border-slate-200 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">format_indent_increase</span> Format
+            </button>
+            <button
+                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-[#151c2b] border border-slate-200 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">book</span> Reference
+            </button>
+        </div>
+    </div>
+    <div
+        class="flex-1 border border-slate-300 dark:border-slate-700 rounded-lg shadow-lg overflow-hidden flex flex-col bg-[#282c34] relative">
+        <div class="flex items-center bg-[#21252b] border-b border-[#181a1f] px-2 pt-2 shrink-0">
+            <div
+                class="px-4 py-2 bg-[#282c34] text-slate-200 text-xs font-medium rounded-t border-t-2 border-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-yellow-500">javascript</span>
+                logic.js
+                <span
+                    class="ml-2 hover:bg-slate-700 rounded p-0.5 cursor-pointer material-symbols-outlined text-[12px]">close</span>
+            </div>
+            <div
+                class="px-4 py-2 text-slate-500 text-xs font-medium hover:text-slate-300 cursor-pointer flex items-center gap-2">
+                <span class="material-symbols-outlined text-[14px] text-slate-600">settings</span>
+                config.json
+            </div>
+        </div>
+        <div class="flex-1 overflow-auto flex text-sm font-mono leading-6 custom-scrollbar relative">
+            <div
+                class="bg-[#282c34] text-slate-600 flex flex-col items-end px-3 py-4 select-none border-r border-[#181a1f] min-w-[3.5rem] shrink-0 z-10">
+                <div>1</div>
+                <div>2</div>
+                <div>3</div>
+                <div>4</div>
+                <div>5</div>
+                <div>6</div>
+                <div>7</div>
+                <div>8</div>
+                <div>9</div>
+                <div>10</div>
+                <div>11</div>
+                <div>12</div>
+                <div>13</div>
+                <div>14</div>
+                <div>15</div>
+                <div>16</div>
+                <div>17</div>
+                <div>18</div>
+                <div>19</div>
+                <div>20</div>
+                <div>21</div>
+            </div>
+            <div class="flex-1 w-full p-4 text-slate-300 whitespace-pre">
+                <span class="text-[#c678dd]">import</span> { Calculator } <span class="text-[#c678dd]">from</span> <span
+                    class="text-[#98c379]">'@workflow/std'</span>;
+                <span class="text-[#5c6370] italic">// Advanced Multiplier Logic for Holiday Season</span>
+                <span class="text-[#c678dd]">export default</span> <span class="text-[#c678dd]">async function</span>
+                <span class="text-[#61afef]">evaluate</span>(context) {
+                <span class="text-[#c678dd]">const</span> { cart, user, inventory } = context;
+                <span class="text-[#c678dd]">let</span> multiplier = <span class="text-[#d19a66]">1.0</span>;
+                <span class="text-[#5c6370] italic">// Check for VIP status and high value cart</span>
+                <span class="text-[#c678dd]">if</span> (user.tier === <span class="text-[#98c379]">'PLATINUM'</span>
+                &amp;&amp; cart.total &gt; <span class="text-[#d19a66]">5000</span>) {
+                multiplier = <span class="text-[#d19a66]">0.85</span>; <span class="text-[#5c6370] italic">// 15%
+                    discount</span>
+                console.<span class="text-[#61afef]">log</span>(<span class="text-[#98c379]">'Applied Platinum
+                    discount'</span>);
+                }
+                <span class="text-[#5c6370] italic">// Async inventory risk check</span>
+                <span class="text-[#c678dd]">const</span> complexRiskScore = <span class="text-[#c678dd]">await</span>
+                inventory.<span class="text-[#61afef]">checkRisk</span>(cart.items);
+                <span class="text-[#c678dd]">if</span> (complexRiskScore &gt; <span class="text-[#d19a66]">0.8</span>) {
+                <span class="text-[#c678dd]">return</span> {
+                <span class="text-[#e06c75]">action</span>: <span class="text-[#98c379]">'FLAG_FOR_REVIEW'</span>,
+                <span class="text-[#e06c75]">reason</span>: <span class="text-[#98c379]">'High risk inventory
+                    combination'</span>,
+                <span class="text-[#e06c75]">score</span>: complexRiskScore
+                };
+                }
+                <span class="text-[#c678dd]">return</span> {
+                <span class="text-[#e06c75]">action</span>: <span class="text-[#98c379]">'APPROVE'</span>,
+                <span class="text-[#e06c75]">final_multiplier</span>: multiplier,
+                <span class="text-[#e06c75]">metadata</span>: {
+                <span class="text-[#e06c75]">calc_version</span>: <span class="text-[#98c379]">'v2.4'</span>
+                }
+                };
+                }
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-3">
+            <span class="text-sm font-medium text-slate-600 dark:text-slate-400">View Compiled Output</span>
+            <button
+                class="w-10 h-5 bg-slate-200 dark:bg-slate-700 rounded-full relative transition-colors focus:outline-none">
+                <span class="absolute left-1 top-1 size-3 bg-white rounded-full shadow transition-transform"></span>
+            </button>
+        </div>
+        <button onclick="openDeleteModal()"
+            class="text-red-500 text-sm font-medium hover:underline flex items-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+            Delete Rule
+        </button>
+    </div>
+</div>

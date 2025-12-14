@@ -1,0 +1,413 @@
+{% extends "base.html" %}
+
+
+
+{% block content %}
+<!-- Left Sidebar: Components Library -->
+<aside
+    class="w-80 flex flex-col border-r border-border-light dark:border-border-dark bg-white dark:bg-[#151c2a] z-20 shrink-0">
+    <!-- Search -->
+    <div class="p-4 border-b border-border-light dark:border-border-dark">
+        <label class="flex flex-col w-full h-10">
+            <div
+                class="flex w-full flex-1 items-stretch rounded-lg h-full bg-background-light dark:bg-background-dark border border-transparent focus-within:border-primary transition-colors">
+                <div class="text-text-secondary dark:text-gray-400 flex items-center justify-center pl-3">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                </div>
+                <input
+                    class="flex w-full min-w-0 flex-1 bg-transparent border-none focus:ring-0 text-sm text-text-main dark:text-white px-3 placeholder:text-text-secondary dark:placeholder:text-gray-500"
+                    placeholder="Search components..." />
+            </div>
+        </label>
+    </div>
+    <!-- Accordions -->
+    <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+        <!-- Triggers -->
+        <div class="flex flex-col gap-2">
+            <h3 class="text-xs font-semibold text-text-secondary dark:text-gray-400 uppercase tracking-wider px-2">
+                Triggers</h3>
+            <div class="flex flex-col gap-2">
+                <div
+                    class="group flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">flag</span>
+                    </div>
+                    <span class="text-sm font-medium text-text-main dark:text-white">New Application</span>
+                    <span
+                        class="material-symbols-outlined text-gray-400 ml-auto text-[16px] opacity-0 group-hover:opacity-100">drag_indicator</span>
+                </div>
+                <div
+                    class="group flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">update</span>
+                    </div>
+                    <span class="text-sm font-medium text-text-main dark:text-white">Status Update</span>
+                    <span
+                        class="material-symbols-outlined text-gray-400 ml-auto text-[16px] opacity-0 group-hover:opacity-100">drag_indicator</span>
+                </div>
+            </div>
+        </div>
+        <!-- L1 Groups -->
+        <details class="group/accordion" open="">
+            <summary
+                class="flex cursor-pointer items-center justify-between py-2 px-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded mb-1">
+                <span class="text-sm font-semibold text-text-main dark:text-white">Rule Groups (L1)</span>
+                <span
+                    class="material-symbols-outlined text-text-secondary group-open/accordion:rotate-180 transition-transform text-[20px]">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-2 pl-2 border-l-2 border-border-light dark:border-border-dark ml-2 pb-2">
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-blue-100 dark:bg-blue-900/30 text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">folder_open</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-text-main dark:text-white">Credit Check</span>
+                        <span class="text-[10px] text-text-secondary">Group</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-blue-100 dark:bg-blue-900/30 text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">security</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-text-main dark:text-white">Fraud Check</span>
+                        <span class="text-[10px] text-text-secondary">Group</span>
+                    </div>
+                </div>
+            </div>
+        </details>
+        <!-- L2 Sub-Groups -->
+        <details class="group/accordion">
+            <summary
+                class="flex cursor-pointer items-center justify-between py-2 px-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded mb-1">
+                <span class="text-sm font-semibold text-text-main dark:text-white">Sub-Groups (L2)</span>
+                <span
+                    class="material-symbols-outlined text-text-secondary group-open/accordion:rotate-180 transition-transform text-[20px]">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-2 pl-2 border-l-2 border-border-light dark:border-border-dark ml-2 pb-2">
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">topic</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-text-main dark:text-white">Employment</span>
+                        <span class="text-[10px] text-text-secondary">Sub-Group</span>
+                    </div>
+                </div>
+            </div>
+        </details>
+        <!-- L3 Rules -->
+        <details class="group/accordion" open="">
+            <summary
+                class="flex cursor-pointer items-center justify-between py-2 px-2 hover:bg-gray-50 dark:hover:bg-gray-800 rounded mb-1">
+                <span class="text-sm font-semibold text-text-main dark:text-white">Rules (L3)</span>
+                <span
+                    class="material-symbols-outlined text-text-secondary group-open/accordion:rotate-180 transition-transform text-[20px]">expand_more</span>
+            </summary>
+            <div class="flex flex-col gap-2 pl-2 border-l-2 border-border-light dark:border-border-dark ml-2 pb-2">
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">rule</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-text-main dark:text-white">Credit Score &gt; 700</span>
+                        <span class="text-[10px] text-text-secondary">Numeric Check</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">location_on</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-text-main dark:text-white">State is NY</span>
+                        <span class="text-[10px] text-text-secondary">Geo Check</span>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-[#1e2532] hover:border-primary/50 hover:shadow-sm cursor-grab active:cursor-grabbing transition-all">
+                    <div
+                        class="size-8 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[18px]">attach_money</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-medium text-text-main dark:text-white">Salary &gt; 50k</span>
+                        <span class="text-[10px] text-text-secondary">Income Check</span>
+                    </div>
+                </div>
+            </div>
+        </details>
+    </div>
+</aside>
+<!-- Canvas Area -->
+<div class="workflow-canvas flex-1 relative bg-background-light dark:bg-[#101622] overflow-hidden">
+    <!-- Grid Background -->
+    <div
+        class="absolute inset-0 bg-grid-pattern dark:bg-grid-pattern-dark bg-[length:24px_24px] pointer-events-none opacity-60">
+    </div>
+
+    <!-- Floating Toolbar -->
+    <div class="absolute top-4 right-4 z-50 flex items-center gap-2">
+        <div
+            class="flex items-center gap-1 bg-white dark:bg-surface-dark p-1 rounded-lg border border-border-light dark:border-border-dark shadow-sm">
+            <button
+                class="items-center justify-center rounded-md h-8 w-8 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-slate-600 dark:text-slate-300 flex"
+                title="Undo">
+                <span class="material-symbols-outlined text-[20px]">undo</span>
+            </button>
+            <button
+                class="items-center justify-center rounded-md h-8 w-8 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-slate-600 dark:text-slate-300 flex"
+                title="Redo">
+                <span class="material-symbols-outlined text-[20px]">redo</span>
+            </button>
+        </div>
+
+        <div
+            class="flex items-center gap-2 bg-white dark:bg-surface-dark p-1.5 rounded-lg border border-border-light dark:border-border-dark shadow-sm">
+            <button
+                class="flex items-center justify-center rounded-md h-8 px-3 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-white text-sm font-bold">
+                Save Draft
+            </button>
+            <button
+                class="flex items-center justify-center rounded-md h-8 px-3 bg-primary hover:bg-blue-700 transition-colors text-white text-sm font-bold shadow-sm">
+                Publish
+            </button>
+        </div>
+    </div>
+    <!-- SVG Connections Layer -->
+    <svg id="workflow-connections" class="absolute inset-0 w-full h-full z-0 pointer-events-none overflow-visible">
+        <!-- Line 1: Start to Credit Check -->
+        <path id="path-1" data-from="node-start" data-to="node-credit" class="dark:stroke-gray-700"
+            d="M 280 140 C 330 140, 370 200, 420 200" fill="none" stroke="#cfd7e7" stroke-width="2"></path>
+        <!-- Line 2: Credit Check to Decision -->
+        <path id="path-2" data-from="node-credit" data-to="node-decision" d="M 670 200 C 720 200, 720 200, 770 200"
+            fill="none" stroke="#135bec" stroke-width="2"></path>
+        <!-- Line 3: Decision to Approve -->
+        <path id="path-3" data-from="node-decision" data-to="node-approve" class="dark:stroke-gray-700"
+            d="M 910 200 C 960 200, 960 140, 1010 140" fill="none" stroke="#cfd7e7" stroke-width="2"></path>
+        <!-- Line 4: Decision to Reject -->
+        <path id="path-4" data-from="node-decision" data-to="node-reject" class="dark:stroke-gray-700"
+            d="M 910 200 C 960 200, 960 300, 1010 300" fill="none" stroke="#cfd7e7" stroke-width="2"></path>
+    </svg>
+    <!-- Node 1: Start -->
+    <div id="node-start"
+        class="workflow-node absolute top-[120px] left-[80px] z-10 w-[200px] bg-white dark:bg-[#1e2532] rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.08)] dark:shadow-none border border-border-light dark:border-border-dark flex items-center p-2 pr-4 hover:shadow-md transition-shadow cursor-move group">
+        <div
+            class="size-10 rounded-full bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined">flag</span>
+        </div>
+        <div class="ml-3 flex flex-col pointer-events-none">
+            <span class="text-xs font-bold text-text-secondary dark:text-gray-400 uppercase">Trigger</span>
+            <span class="text-sm font-semibold text-text-main dark:text-white">New Application</span>
+        </div>
+        <!-- Output Port -->
+        <div class="node-port output"></div>
+    </div>
+    <!-- Node 2: Credit Check Group -->
+    <div id="node-credit"
+        class="workflow-node absolute top-[160px] left-[420px] z-10 w-[250px] bg-white dark:bg-[#1e2532] rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] dark:shadow-none border-2 border-primary flex flex-col overflow-hidden group">
+        <!-- Header -->
+        <div class="node-drag-handle h-[6px] w-full bg-primary cursor-move"></div>
+        <div class="p-4 flex flex-col gap-2">
+            <div class="flex items-start justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[20px]">folder_open</span>
+                    <span class="text-sm font-bold text-text-main dark:text-white">Credit Check Group</span>
+                </div>
+                <button class="text-text-secondary hover:text-text-main dark:hover:text-white">
+                    <span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                </button>
+            </div>
+            <div
+                class="flex flex-col gap-1 p-2 bg-background-light dark:bg-[#151c2a] rounded text-xs text-text-secondary dark:text-gray-400">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[14px]">rule</span>
+                    <span>Credit Score &gt; 700</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[14px]">location_on</span>
+                    <span>State is NY</span>
+                </div>
+            </div>
+        </div>
+        <!-- Ports -->
+        <div class="node-port input"></div>
+        <div class="node-port output"></div>
+    </div>
+    <!-- Node 3: Decision -->
+    <div id="node-decision"
+        class="workflow-node absolute top-[150px] left-[770px] z-10 w-[140px] h-[100px] flex items-center justify-center">
+        <!-- Diamond Shape Implementation with CSS -->
+        <div
+            class="node-drag-handle w-[100px] h-[100px] bg-white dark:bg-[#1e2532] border border-border-light dark:border-border-dark rotate-45 shadow-sm absolute z-0 rounded-lg flex items-center justify-center cursor-move">
+        </div>
+        <div class="relative z-10 flex flex-col items-center justify-center text-center pointer-events-none">
+            <span class="material-symbols-outlined text-orange-500 mb-1">call_split</span>
+            <span class="text-xs font-bold text-text-main dark:text-white max-w-[80px] leading-tight">Approved?</span>
+        </div>
+        <div class="node-port input" style="left: 20px;"></div>
+        <div class="node-port output" style="top: 20px; right: auto; left: 50%; transform: translateX(-50%);"
+            title="Yes"></div>
+        <div class="node-port output"
+            style="bottom: 20px; top: auto; right: auto; left: 50%; transform: translateX(-50%);" title="No"></div>
+        <div class="node-port output" style="right: 20px;" title="Review"></div>
+    </div>
+    <!-- Node 4: End Success -->
+    <div id="node-approve"
+        class="workflow-node absolute top-[110px] left-[1010px] z-10 w-[160px] bg-white dark:bg-[#1e2532] rounded-full shadow-sm border border-border-light dark:border-border-dark flex items-center p-2 hover:shadow-md transition-shadow cursor-move opacity-80">
+        <div
+            class="size-8 rounded-full bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">check</span>
+        </div>
+        <span class="ml-2 text-sm font-semibold text-text-main dark:text-white pointer-events-none">Auto-Approve</span>
+        <div class="node-port input"></div>
+    </div>
+    <!-- Node 5: End Reject -->
+    <div id="node-reject"
+        class="workflow-node absolute top-[270px] left-[1010px] z-10 w-[160px] bg-white dark:bg-[#1e2532] rounded-full shadow-sm border border-border-light dark:border-border-dark flex items-center p-2 hover:shadow-md transition-shadow cursor-move opacity-80">
+        <div
+            class="size-8 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+        </div>
+        <span class="ml-2 text-sm font-semibold text-text-main dark:text-white pointer-events-none">Auto-Reject</span>
+        <div class="node-port input"></div>
+    </div>
+    <script src="{{ url_for('static', filename='js/workflow.js') }}"></script>
+    <!-- Floating Controls -->
+    <div
+        class="absolute bottom-6 left-6 flex items-center gap-1 bg-white dark:bg-[#1e2532] border border-border-light dark:border-border-dark p-1 rounded-lg shadow-lg z-20">
+        <button class="p-2 hover:bg-background-light dark:hover:bg-gray-700 rounded text-text-main dark:text-white">
+            <span class="material-symbols-outlined text-[20px]">remove</span>
+        </button>
+        <span class="text-xs font-medium w-12 text-center text-text-main dark:text-white">100%</span>
+        <button class="p-2 hover:bg-background-light dark:hover:bg-gray-700 rounded text-text-main dark:text-white">
+            <span class="material-symbols-outlined text-[20px]">add</span>
+        </button>
+        <div class="w-px h-5 bg-border-light dark:bg-border-dark mx-1"></div>
+        <button class="p-2 hover:bg-background-light dark:hover:bg-gray-700 rounded text-text-main dark:text-white"
+            title="Fit to Screen">
+            <span class="material-symbols-outlined text-[20px]">fit_screen</span>
+        </button>
+    </div>
+    <div class="absolute bottom-6 right-6 z-20">
+        <button
+            class="flex items-center gap-2 px-4 py-2 bg-text-main dark:bg-white text-white dark:text-text-main rounded-full shadow-lg hover:scale-105 transition-transform font-bold text-sm">
+            <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+            Test Run
+        </button>
+    </div>
+</div>
+<!-- Right Sidebar: Properties Panel -->
+<aside
+    class="w-80 flex flex-col border-l border-border-light dark:border-border-dark bg-white dark:bg-[#151c2a] z-20 shrink-0">
+    <div class="p-4 border-b border-border-light dark:border-border-dark flex items-center justify-between">
+        <h3 class="font-bold text-text-main dark:text-white text-sm">Properties</h3>
+        <button class="text-text-secondary hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
+        <!-- Selected Node Info -->
+        <div class="flex flex-col gap-2">
+            <span class="text-xs font-bold text-text-secondary dark:text-gray-400 uppercase tracking-wide">Selected
+                Node</span>
+            <div
+                class="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/50 rounded-lg flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">folder_open</span>
+                <div>
+                    <p class="text-sm font-bold text-text-main dark:text-white">Credit Check Group</p>
+                    <p class="text-xs text-text-secondary dark:text-blue-300">Rule Group (L1)</p>
+                </div>
+            </div>
+        </div>
+        <!-- Form Fields -->
+        <div class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-medium text-text-main dark:text-gray-300">Group Name</span>
+                <input
+                    class="form-input w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-[#101622] text-text-main dark:text-white text-sm focus:border-primary focus:ring-primary px-3 py-2"
+                    type="text" value="Credit Check Group" />
+            </label>
+            <label class="flex flex-col gap-1.5">
+                <span class="text-xs font-medium text-text-main dark:text-gray-300">Description</span>
+                <textarea
+                    class="form-textarea w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-[#101622] text-text-main dark:text-white text-sm focus:border-primary focus:ring-primary px-3 py-2 resize-none h-20">Validates initial credit score and residency requirements.</textarea>
+            </label>
+            <div class="h-px bg-border-light dark:bg-border-dark my-1"></div>
+            <!-- Logic Settings -->
+            <div class="flex flex-col gap-3">
+                <span class="text-xs font-bold text-text-secondary dark:text-gray-400 uppercase tracking-wide">Logic
+                    Configuration</span>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-text-main dark:text-white">Execution Mode</span>
+                    <div
+                        class="flex bg-background-light dark:bg-[#101622] rounded-lg p-1 border border-border-light dark:border-border-dark">
+                        <button
+                            class="px-3 py-1 bg-white dark:bg-gray-700 rounded shadow-sm text-xs font-bold text-text-main dark:text-white">AND</button>
+                        <button
+                            class="px-3 py-1 text-xs font-medium text-text-secondary dark:text-gray-400 hover:text-text-main">OR</button>
+                    </div>
+                </div>
+                <label class="flex flex-col gap-1.5">
+                    <span class="text-xs font-medium text-text-main dark:text-gray-300">Minimum Score Threshold</span>
+                    <div class="flex items-center gap-2">
+                        <input
+                            class="form-input flex-1 rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-[#101622] text-text-main dark:text-white text-sm focus:border-primary focus:ring-primary px-3 py-2"
+                            type="number" value="700" />
+                        <span class="text-xs text-text-secondary">pts</span>
+                    </div>
+                </label>
+                <div class="flex items-center gap-2 mt-2">
+                    <input checked=""
+                        class="form-checkbox rounded text-primary border-border-light dark:border-border-dark bg-white dark:bg-[#101622] focus:ring-primary h-4 w-4"
+                        type="checkbox" />
+                    <span class="text-sm text-text-main dark:text-white">Fail workflow if group fails</span>
+                </div>
+            </div>
+            <div class="h-px bg-border-light dark:bg-border-dark my-1"></div>
+            <div class="flex flex-col gap-2">
+                <span class="text-xs font-bold text-text-secondary dark:text-gray-400 uppercase tracking-wide">Included
+                    Rules</span>
+                <div class="flex flex-col gap-2">
+                    <div
+                        class="flex items-center justify-between p-2 rounded bg-background-light dark:bg-[#101622] border border-border-light dark:border-border-dark">
+                        <span class="text-xs font-medium text-text-main dark:text-white">Credit Score &gt; 700</span>
+                        <button class="text-text-secondary hover:text-red-500">
+                            <span class="material-symbols-outlined text-[16px]">delete</span>
+                        </button>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-2 rounded bg-background-light dark:bg-[#101622] border border-border-light dark:border-border-dark">
+                        <span class="text-xs font-medium text-text-main dark:text-white">State is NY</span>
+                        <button class="text-text-secondary hover:text-red-500">
+                            <span class="material-symbols-outlined text-[16px]">delete</span>
+                        </button>
+                    </div>
+                    <button
+                        class="w-full py-1.5 border border-dashed border-primary/40 text-primary text-xs font-bold rounded hover:bg-primary/5 transition-colors">
+                        + Add Rule
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="p-4 border-t border-border-light dark:border-border-dark bg-background-light dark:bg-[#101622]">
+        <button
+            class="w-full flex items-center justify-center gap-2 py-2 rounded-lg bg-white dark:bg-[#1e2532] border border-border-light dark:border-border-dark text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 text-sm font-bold transition-colors">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+            Delete Group
+        </button>
+    </div>
+</aside>
+{% endblock %}
